@@ -22,4 +22,5 @@ if ((${#EXTRA_ARGS[@]} > 0)); then
   XCODEBUILD_ARGS+=("${EXTRA_ARGS[@]}")
 fi
 
+rm -rf "$RESULT_BUNDLE_PATH"
 xcodebuild "${XCODEBUILD_ARGS[@]}" | tee "$LOG_PATH"

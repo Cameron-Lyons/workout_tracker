@@ -131,17 +131,14 @@ final class AppStore {
 
     @discardableResult
     func send(_ command: AppCommand) -> Bool {
+        if let result = handleSessionCommand(command) {
+            return result
+        }
+        return handlePlanAndSystemCommand(command)
+    }
+
+    private func handleSessionCommand(_ command: AppCommand) -> Bool? {
         switch command {
-        case .dismissPersistenceStartupIssue:
-            persistenceStartupIssue = nil
-            return true
-        case .resetAllDataForFreshStart:
-            cancelCompletedSessionHistoryLoad()
-            planCoordinator.resetAllDataForFreshStart()
-            return true
-        case let .completeOnboarding(presetPack):
-            planCoordinator.completeOnboarding(with: presetPack)
-            return true
         case let .startSession(planID, templateID):
             sessionCoordinator.startSession(planID: planID, templateID: templateID)
             return true
@@ -189,6 +186,23 @@ final class AppStore {
         case .undoSessionMutation:
             sessionCoordinator.undoSessionMutation()
             return true
+        default:
+            return nil
+        }
+    }
+
+    private func handlePlanAndSystemCommand(_ command: AppCommand) -> Bool {
+        switch command {
+        case .dismissPersistenceStartupIssue:
+            persistenceStartupIssue = nil
+            return true
+        case .resetAllDataForFreshStart:
+            cancelCompletedSessionHistoryLoad()
+            planCoordinator.resetAllDataForFreshStart()
+            return true
+        case let .completeOnboarding(presetPack):
+            planCoordinator.completeOnboarding(with: presetPack)
+            return true
         case let .savePlan(plan):
             planCoordinator.savePlan(plan)
             return true
@@ -233,6 +247,8 @@ final class AppStore {
                 await restTimerLiveActivityManager.sync(with: draft)
             }
             return true
+        default:
+            return false
         }
     }
 

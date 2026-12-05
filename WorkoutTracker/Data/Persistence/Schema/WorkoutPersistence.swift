@@ -481,9 +481,11 @@ enum PersistenceDiagnostics {
 }
 
 enum PersistenceRecoveryClassifier {
+    private static let sqliteCorruptErrorCode = 11
+    private static let sqliteNotADatabaseErrorCode = 26
     private static let resettableSQLiteCodes: Set<Int> = [
-        11,  // SQLITE_CORRUPT
-        26,  // SQLITE_NOTADB
+        sqliteCorruptErrorCode,
+        sqliteNotADatabaseErrorCode,
     ]
     private static let resettableCocoaCodes: Set<Int> = [
         NSPersistentStoreIncompatibleSchemaError,
