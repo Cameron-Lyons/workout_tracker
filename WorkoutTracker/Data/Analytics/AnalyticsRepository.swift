@@ -55,6 +55,7 @@ struct AnalyticsRepository: Sendable {
     }
 
     private struct BlockAnalysis {
+        var completedSetCount: Int
         var volume: Double
         var payload: SessionExercisePayload?
         var newRecords: [PersonalRecord]
@@ -259,32 +260,23 @@ struct AnalyticsRepository: Sendable {
             personalRecords.append(contentsOf: analysis.newRecords)
 
             for (exerciseID, fallbackDisplayName) in analysis.fallbackDisplayNamesByExerciseID {
-                var accumulator =
-                    exerciseAccumulatorsByID[exerciseID]
-                    ?? ExerciseAnalyticsAccumulator(
+                let addedVolume = analysis.totalVolumeByExerciseID[exerciseID] ?? 0
+                if exerciseAccumulatorsByID[exerciseID] == nil {
+                    exerciseAccumulatorsByID[exerciseID] = ExerciseAnalyticsAccumulator(
                         exerciseID: exerciseID,
                         fallbackDisplayName: fallbackDisplayName
                     )
-                accumulator.fallbackDisplayName = fallbackDisplayName
-                accumulator.totalVolume += analysis.totalVolumeByExerciseID[exerciseID] ?? 0
-                exerciseAccumulatorsByID[exerciseID] = accumulator
+                }
+                exerciseAccumulatorsByID[exerciseID]?.fallbackDisplayName = fallbackDisplayName
+                exerciseAccumulatorsByID[exerciseID]?.totalVolume += addedVolume
             }
 
             for record in analysis.newRecords {
-                guard var accumulator = exerciseAccumulatorsByID[record.exerciseID] else {
-                    continue
-                }
-
-                accumulator.currentPR = record
-                exerciseAccumulatorsByID[record.exerciseID] = accumulator
+                exerciseAccumulatorsByID[record.exerciseID]?.currentPR = record
             }
 
             for payload in analysis.payloads {
-                guard var accumulator = exerciseAccumulatorsByID[payload.exerciseID] else {
-                    continue
-                }
-
-                accumulator.points.append(
+                exerciseAccumulatorsByID[payload.exerciseID]?.points.append(
                     ProgressPoint(
                         sessionID: payload.sessionID,
                         date: payload.date,
@@ -293,7 +285,6 @@ struct AnalyticsRepository: Sendable {
                         volume: payload.volume
                     )
                 )
-                exerciseAccumulatorsByID[payload.exerciseID] = accumulator
             }
 
             totalVolume += analysis.totalVolume
@@ -435,11 +426,11 @@ struct AnalyticsRepository: Sendable {
                 bestOneRepMaxByExerciseID: &bestOneRepMaxByExerciseID
             )
 
-            sessionAnalysis.completedSetCount += block.sets.reduce(0) { partialResult, row in
-                partialResult + (row.isCompleted ? 1 : 0)
-            }
+            sessionAnalysis.completedSetCount += blockAnalysis.completedSetCount
             sessionAnalysis.totalVolume += blockAnalysis.volume
-            sessionAnalysis.newRecords.append(contentsOf: blockAnalysis.newRecords)
+            if !blockAnalysis.newRecords.isEmpty {
+                sessionAnalysis.newRecords.append(contentsOf: blockAnalysis.newRecords)
+            }
             sessionAnalysis.fallbackDisplayNamesByExerciseID[block.exerciseID] = block.exerciseNameSnapshot
             sessionAnalysis.totalVolumeByExerciseID[block.exerciseID, default: 0] += blockAnalysis.volume
 
@@ -466,22 +457,27 @@ struct AnalyticsRepository: Sendable {
         displayName: String,
         bestOneRepMaxByExerciseID: inout [UUID: Double]
     ) -> BlockAnalysis {
+        var completedSetCount = 0
         var blockVolume = 0.0
         var topWeight = 0.0
         var topReps = 0
         var hasProgressRow = false
-        var newRecords: [PersonalRecord] = []
+        var bestOneRepMax = bestOneRepMaxByExerciseID[block.exerciseID] ?? .zero
+        var bestRecordWeight = 0.0
+        var bestRecordReps = 0
+        var hasNewRecord = false
 
         for row in block.sets {
-            guard row.isCompleted,
-                let weight = row.weight,
-                let reps = row.reps,
-                reps > 0
-            else {
+            guard row.isCompleted else {
                 continue
             }
+            completedSetCount += 1
 
-            guard weight > 0 else {
+            guard let weight = row.weight,
+                let reps = row.reps,
+                reps > 0,
+                weight > 0
+            else {
                 continue
             }
 
@@ -493,21 +489,11 @@ struct AnalyticsRepository: Sendable {
             }
 
             let estimatedOneRepMax = estimateOneRepMax(weight: weight, reps: reps)
-            let previousBest = bestOneRepMaxByExerciseID[block.exerciseID] ?? .zero
-
-            if estimatedOneRepMax > previousBest {
-                bestOneRepMaxByExerciseID[block.exerciseID] = estimatedOneRepMax
-                newRecords.append(
-                    PersonalRecord(
-                        sessionID: session.id,
-                        exerciseID: block.exerciseID,
-                        displayName: displayName,
-                        weight: weight,
-                        reps: reps,
-                        estimatedOneRepMax: estimatedOneRepMax,
-                        achievedAt: session.completedAt
-                    )
-                )
+            if estimatedOneRepMax > bestOneRepMax {
+                bestOneRepMax = estimatedOneRepMax
+                bestRecordWeight = weight
+                bestRecordReps = reps
+                hasNewRecord = true
             }
 
             if !hasProgressRow
@@ -518,6 +504,24 @@ struct AnalyticsRepository: Sendable {
                 topReps = reps
                 hasProgressRow = true
             }
+        }
+
+        let newRecords: [PersonalRecord]
+        if hasNewRecord {
+            bestOneRepMaxByExerciseID[block.exerciseID] = bestOneRepMax
+            newRecords = [
+                PersonalRecord(
+                    sessionID: session.id,
+                    exerciseID: block.exerciseID,
+                    displayName: displayName,
+                    weight: bestRecordWeight,
+                    reps: bestRecordReps,
+                    estimatedOneRepMax: bestOneRepMax,
+                    achievedAt: session.completedAt
+                )
+            ]
+        } else {
+            newRecords = []
         }
 
         let payload =
@@ -532,7 +536,12 @@ struct AnalyticsRepository: Sendable {
                 volume: blockVolume
             ) : nil
 
-        return BlockAnalysis(volume: blockVolume, payload: payload, newRecords: newRecords)
+        return BlockAnalysis(
+            completedSetCount: completedSetCount,
+            volume: blockVolume,
+            payload: payload,
+            newRecords: newRecords
+        )
     }
 
     private func mergedSessionPayload(
@@ -556,6 +565,10 @@ struct AnalyticsRepository: Sendable {
     }
 
     private func deduplicatedSessionRecords(_ records: [PersonalRecord]) -> [PersonalRecord] {
+        guard records.count > 1 else {
+            return records
+        }
+
         var bestRecordIndexByExerciseID: [UUID: Int] = [:]
         var bestRecords: [PersonalRecord] = []
 
