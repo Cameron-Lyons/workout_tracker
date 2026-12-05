@@ -113,11 +113,60 @@ final class AppDerivedStateController {
         let selectedExerciseID = progressStore.selectedExerciseID
         let selectedDay = progressStore.selectedDay
 
-        let sessionAnalytics = await sessionAnalyticsSnapshot(
+        let cachedAnalytics = cachedSessionAnalyticsSnapshot(
             plansStore: plansStore,
             sessionStore: sessionStore,
             now: now
         )
+        let sessionAnalytics: AnalyticsRepository.SessionAnalyticsSnapshot
+        let progressState: ProgressStore.PreparedState?
+
+        if let cachedAnalytics {
+            sessionAnalytics = cachedAnalytics
+            if shouldRefreshProgress {
+                progressState = await preparedProgressState(
+                    sessionAnalytics: sessionAnalytics,
+                    completedSessions: sessions,
+                    selectedExerciseID: selectedExerciseID,
+                    selectedDay: selectedDay,
+                    priority: .userInitiated
+                )
+            } else {
+                progressState = nil
+            }
+        } else {
+            let catalogByID = plansStore.catalogByID
+            let analytics = self.analytics
+            let computed = await Task.detached(priority: .userInitiated) {
+                let analyticsSnapshot = analytics.makeSessionAnalyticsSnapshot(
+                    sessions: sessions,
+                    catalogByID: catalogByID,
+                    now: now
+                )
+                let preparedProgress: ProgressStore.PreparedState?
+                if shouldRefreshProgress {
+                    let progressSnapshot = analytics.makeProgressSnapshot(
+                        sessionAnalytics: analyticsSnapshot,
+                        selectedExerciseID: selectedExerciseID
+                    )
+                    preparedProgress = ProgressStore.prepareState(
+                        progressSnapshot,
+                        completedSessions: sessions,
+                        selectedDay: selectedDay
+                    )
+                } else {
+                    preparedProgress = nil
+                }
+                return (analyticsSnapshot, preparedProgress)
+            }.value
+            sessionAnalytics = computed.0
+            progressState = computed.1
+            cacheSessionAnalytics(
+                sessionAnalytics,
+                key: sessionAnalyticsKey,
+                dayBucket: dayBucket
+            )
+        }
 
         if shouldRefreshToday {
             let todaySnapshot = analytics.makeTodaySnapshot(
@@ -131,13 +180,7 @@ final class AppDerivedStateController {
             lastAppliedTodayStateKey = todayKey
         }
 
-        if shouldRefreshProgress {
-            let progressState = await preparedProgressState(
-                sessionAnalytics: sessionAnalytics,
-                completedSessions: sessions,
-                selectedExerciseID: selectedExerciseID,
-                selectedDay: selectedDay
-            )
+        if let progressState {
             progressStore.apply(progressState)
             lastAppliedProgressStateKey = progressKey
         }

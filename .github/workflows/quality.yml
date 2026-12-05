@@ -90,7 +90,7 @@ jobs:
 
       - name: Run unit tests
         run: |
-          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17" "iPhone")"
+          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17" "iPhone" --boot)"
           xcodebuild test -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" -destination "$DESTINATION" -only-testing:WorkoutTrackerTests
 
   benchmark-tests:
@@ -111,7 +111,7 @@ jobs:
 
       - name: Run benchmark tests
         run: |
-          XCODE_DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17" "iPhone")" ./scripts/run-benchmarks.sh
+          XCODE_DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17" "iPhone" --boot)" ./scripts/run-benchmarks.sh
 
       - name: Append benchmark summary
         if: always()
@@ -149,7 +149,7 @@ jobs:
       - name: Run UI tests
         run: |
           rm -rf UITestResults.xcresult
-          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17" "iPhone")"
+          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17" "iPhone" --boot)"
           xcodebuild test -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" -destination "$DESTINATION" -parallel-testing-enabled NO -resultBundlePath UITestResults.xcresult -only-testing:WorkoutTrackerUITests
 
       - name: Upload UI test artifacts
@@ -175,7 +175,7 @@ jobs:
       - name: Run compact layout smoke tests
         run: |
           rm -rf UILayoutCompactResults.xcresult
-          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17e" "iPhone")"
+          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPhone 17e" "iPhone" --boot)"
           xcodebuild test -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" -destination "$DESTINATION" -parallel-testing-enabled NO -resultBundlePath UILayoutCompactResults.xcresult -only-testing:WorkoutTrackerUITests/WorkoutTrackerUITests/testLayoutSmokeEmptyStatesAcrossDeviceClasses -only-testing:WorkoutTrackerUITests/WorkoutTrackerUITests/testLayoutSmokeSeededSessionFlowAcrossDeviceClasses
 
       - name: Upload compact layout artifacts
@@ -201,7 +201,7 @@ jobs:
       - name: Run iPad layout smoke tests
         run: |
           rm -rf UILayoutIPadResults.xcresult
-          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPad Pro 13-inch (M5)" "iPad")"
+          DESTINATION="$(./scripts/resolve-simulator-destination.sh "iPad Pro 13-inch (M5)" "iPad" --boot)"
           xcodebuild test -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" -destination "$DESTINATION" -parallel-testing-enabled NO -resultBundlePath UILayoutIPadResults.xcresult -only-testing:WorkoutTrackerUITests/WorkoutTrackerUITests/testLayoutSmokeEmptyStatesAcrossDeviceClasses -only-testing:WorkoutTrackerUITests/WorkoutTrackerUITests/testLayoutSmokeSeededSessionFlowAcrossDeviceClasses
 
       - name: Upload iPad layout artifacts

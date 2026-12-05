@@ -3,6 +3,7 @@ set -euo pipefail
 
 PREFERRED_NAME="${1:?preferred simulator name required}"
 FALLBACK_FAMILY="${2:-iPhone}"
+BOOT_SIMULATOR="${3:-}"
 
 resolve_udid() {
   python3 - "$PREFERRED_NAME" "$FALLBACK_FAMILY" <<'PY'
@@ -73,6 +74,11 @@ if [[ -z "$UDID" ]]; then
   xcrun simctl list runtimes >&2 || true
   xcrun simctl list devices >&2 || true
   exit 1
+fi
+
+if [[ "$BOOT_SIMULATOR" == "--boot" ]]; then
+  xcrun simctl boot "$UDID" 2>/dev/null || true
+  xcrun simctl bootstatus "$UDID" -b >/dev/null 2>&1 || true
 fi
 
 echo "platform=iOS Simulator,id=$UDID"
