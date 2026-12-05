@@ -5,12 +5,17 @@ PREFERRED_NAME="${1:?preferred simulator name required}"
 FALLBACK_FAMILY="${2:-iPhone}"
 
 resolve_udid() {
-  xcrun simctl list devices available -j 2>/dev/null | python3 - "$PREFERRED_NAME" "$FALLBACK_FAMILY" <<'PY'
-import json, re, sys
+  python3 - "$PREFERRED_NAME" "$FALLBACK_FAMILY" <<'PY'
+import json, re, subprocess, sys
 
 preferred, family = sys.argv[1], sys.argv[2]
 try:
-    data = json.load(sys.stdin)
+    raw = subprocess.check_output(
+        ["xcrun", "simctl", "list", "devices", "available", "-j"],
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    data = json.loads(raw)
 except Exception:
     sys.exit(1)
 
@@ -34,9 +39,10 @@ for _, _, devs in ios_runtimes:
             print(d["udid"])
             sys.exit(0)
 
+base_name = preferred.split("(")[0].strip()
 for _, _, devs in ios_runtimes:
     for d in devs:
-        if preferred.split("(")[0].strip() in (d.get("name") or ""):
+        if base_name and base_name in (d.get("name") or ""):
             print(d["udid"])
             sys.exit(0)
 
