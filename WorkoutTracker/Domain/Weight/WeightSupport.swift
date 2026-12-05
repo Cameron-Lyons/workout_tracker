@@ -101,7 +101,6 @@ enum WeightFormatter {
         return String(format: "%.2f", roundedValue)
     }
 
-    /// Formats a value already in the user's display unit without gym-increment snapping.
     private static func formatUnroundedDisplayValue(_ value: Double) -> String {
         let whole = value.rounded()
         if abs(value - whole) < 1e-6 {

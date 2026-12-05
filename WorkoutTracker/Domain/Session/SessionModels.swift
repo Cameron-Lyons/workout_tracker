@@ -114,7 +114,6 @@ struct SessionDraft: Identifiable, Codable, Equatable, Sendable {
     var lastUpdatedAt: Date
     var exercises: [SessionExercise]
     var restTimerEndsAt: Date?
-    /// Wall-clock time when the current rest interval began (used for Live Activity `Text(timerInterval:)`).
     var restTimerBeganAt: Date?
 
     enum CodingKeys: String, CodingKey {

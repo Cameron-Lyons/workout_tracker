@@ -20,7 +20,8 @@ private enum RestActivityColors {
     static let warning = Color(hex: 0xFF9E64)
 }
 
-/// Lock screen Live Activities do not reliably advance `TimelineView(.periodic)`; system-driven `Text(timerInterval:countsDown:)` updates correctly.
+/// Lock screen Live Activities do not reliably advance `TimelineView(.periodic)`.
+/// System-driven `Text(timerInterval:countsDown:)` updates there.
 private struct RestTimerCountdownLabel: View {
     let startDate: Date
     let endDate: Date
@@ -68,7 +69,7 @@ struct WorkoutRestLiveActivityWidget: Widget {
             } compactLeading: {
                 Image(systemName: "timer")
                     .foregroundStyle(RestActivityColors.warning)
-            }             compactTrailing: {
+            } compactTrailing: {
                 RestTimerCountdownLabel(
                     startDate: context.state.startDate,
                     endDate: context.state.endDate,
