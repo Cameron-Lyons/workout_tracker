@@ -15,12 +15,12 @@ private extension Color {
 
 private enum TokyoNightPalette {
     static let bgDark = Color(hex: 0x16161E)
-    static let bg = Color(hex: 0x1A1B26)
+    static let background = Color(hex: 0x1A1B26)
     static let bgHighlight = Color(hex: 0x292E42)
     static let terminalBlack = Color(hex: 0x414868)
     static let comment = Color(hex: 0x565F89)
     static let fgDark = Color(hex: 0xA9B1D6)
-    static let fg = Color(hex: 0xC0CAF5)
+    static let foreground = Color(hex: 0xC0CAF5)
     static let blue0 = Color(hex: 0x3D59A1)
     static let blue = Color(hex: 0x7AA2F7)
     static let cyan = Color(hex: 0x7DCFFF)
@@ -33,15 +33,15 @@ private enum TokyoNightPalette {
 
 enum AppColors {
     static let canvasTop = TokyoNightPalette.bgHighlight
-    static let canvasMid = TokyoNightPalette.bg
+    static let canvasMid = TokyoNightPalette.background
     static let canvasBottom = TokyoNightPalette.bgDark
-    static let chrome = TokyoNightPalette.bg
+    static let chrome = TokyoNightPalette.background
     static let surfaceStrong = TokyoNightPalette.terminalBlack
     static let surface = TokyoNightPalette.bgHighlight
-    static let surfaceSoft = TokyoNightPalette.bg
+    static let surfaceSoft = TokyoNightPalette.background
     static let stroke = TokyoNightPalette.comment
     static let strokeStrong = TokyoNightPalette.fgDark
-    static let textPrimary = TokyoNightPalette.fg
+    static let textPrimary = TokyoNightPalette.foreground
     static let textSecondary = TokyoNightPalette.fgDark
     static let accent = TokyoNightPalette.blue
     static let accentAlt = TokyoNightPalette.cyan

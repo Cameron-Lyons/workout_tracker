@@ -168,7 +168,7 @@ extension WorkoutStoreTests {
         XCTAssertTrue(workingRows.allSatisfy { $0.target.targetWeight == nil })
 
         for row in workingRows {
-            store.send(.adjustSetWeight(blockID: squatBlock.id, setID: row.id, delta: 135))
+            store.send(.updateSetWeight(blockID: squatBlock.id, setID: row.id, weight: 135))
             store.send(.toggleSetCompletion(blockID: squatBlock.id, setID: row.id))
         }
 
