@@ -2,6 +2,10 @@
 build/
 DerivedData/
 
+# Local test / benchmark result bundles and logs
+*.xcresult/
+benchmark-results.log
+
 # User-specific Xcode data
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
@@ -10,6 +14,10 @@ DerivedData/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Agent / editor local artifacts
+.cursor/
+.codex-artifacts/
 
 # macOS metadata
 .DS_Store
