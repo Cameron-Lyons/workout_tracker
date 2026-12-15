@@ -4,6 +4,12 @@ import XCTest
 @testable import WorkoutTracker
 
 extension WorkoutStoreTests {
+    func testTemplateEditorContextKeepsStableIdentityForNewTemplateSheet() {
+        let context = TemplateEditorContext(planID: UUID(), template: nil)
+
+        XCTAssertEqual(context.id, context.id)
+    }
+
     @MainActor
     func testPresetSetupStateDoesNotPersistOnboardingCompletion() async {
         let store = makeStore()
