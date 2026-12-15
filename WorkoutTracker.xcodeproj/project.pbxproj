@@ -61,7 +61,6 @@
 		941754F57E7C8BFFBF0C37C4 /* TodayRecentSessionsSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 404215D9001EA9DDAD579F75 /* TodayRecentSessionsSectionView.swift */; };
 		9568187E2D944A9D28A33B07 /* PlanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51FCE51B78C1A0B4346A128 /* PlanModels.swift */; };
 		96F6B4DFF002BFF2CEB5DB71 /* TodayPinnedTemplateCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55ACBEFB8EFAE7F63EA99A97 /* TodayPinnedTemplateCardView.swift */; };
-		9786C143A7A35A0A2D836FA3 /* PlansHeroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C244A267FCCF210FC2C9021C /* PlansHeroCardView.swift */; };
 		9AF142BAB4CC8EFB50DF1898 /* AppFlowBenchmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213E1EC74A54C134324BEDCB /* AppFlowBenchmarks.swift */; };
 		9BB10AF0949889C5641D0EA8 /* ProgressCalendarSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB671BE27A4BB37B9F66760 /* ProgressCalendarSectionView.swift */; };
 		A5D6F1069F974D6166FA4E21 /* PlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F551E96F1AB14C39A92F59 /* PlansView.swift */; };
@@ -87,7 +86,6 @@
 		CF33A00244BECE00A7216B2A /* ExercisePickerSearchIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB54832DE557FCD71F78E55D /* ExercisePickerSearchIndex.swift */; };
 		D05F807131780E9BEC4B0D5A /* TemplateReferenceSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F109B1EC03D0903A64C04C70 /* TemplateReferenceSelection.swift */; };
 		D1BEBE38A146BA1856E80102 /* ProgressCalendarGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 348194211AF3FA4B103153F1 /* ProgressCalendarGrid.swift */; };
-		D1E2D2A2FFE41F316C5FD697 /* TodayHeroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD4C2CA07E2253128F6E0D6 /* TodayHeroCardView.swift */; };
 		D3CCA51510E57EB23EC2CADF /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C6D3E95AC8B122C4EE5956 /* SessionStore.swift */; };
 		D53A766F1AE936687A92E60F /* ProgressHistorySectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F743216C0D376A5016DCDFD6 /* ProgressHistorySectionView.swift */; };
 		D562699C531A9DC92FE663D1 /* TodayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F668B577DF5B3DD4E71DD6F /* TodayStore.swift */; };
@@ -233,14 +231,12 @@
 		BD234CD4A8DA233787CFA717 /* WorkoutTrackerWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTrackerWidgetsBundle.swift; sourceTree = "<group>"; };
 		C0DD13522497FC9BFC6499CF /* WorkoutRestLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRestLiveActivityWidget.swift; sourceTree = "<group>"; };
 		C12FC19FDCC2D9065F7B67C6 /* WorkoutStoreTests+Plans.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutStoreTests+Plans.swift"; sourceTree = "<group>"; };
-		C244A267FCCF210FC2C9021C /* PlansHeroCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansHeroCardView.swift; sourceTree = "<group>"; };
 		C34F48B2A70097769AF75CFB /* WorkoutStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStoreTests.swift; sourceTree = "<group>"; };
 		C4C245C17F0845CD25AB27DE /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		C87181B3A04494C45C051A16 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
 		CB54832DE557FCD71F78E55D /* ExercisePickerSearchIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercisePickerSearchIndex.swift; sourceTree = "<group>"; };
 		CE205A9DD09C189FEE710D8D /* SessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepository.swift; sourceTree = "<group>"; };
 		CFB89BA958473D4799209DE5 /* WorkoutTrackerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WorkoutTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		CFD4C2CA07E2253128F6E0D6 /* TodayHeroCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayHeroCardView.swift; sourceTree = "<group>"; };
 		D0FDD673FDE8983E2E6FE465 /* ProgressModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressModels.swift; sourceTree = "<group>"; };
 		D19200DD4EE4F1F2676E2A10 /* WorkoutStoreTests+Hydration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutStoreTests+Hydration.swift"; sourceTree = "<group>"; };
 		D2882EBF0F0C874D7A4FC081 /* PersistenceBenchmarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceBenchmarks.swift; sourceTree = "<group>"; };
@@ -295,7 +291,6 @@
 				8EB99DF94CF53C9764164CA5 /* ExercisePickerSheet.swift */,
 				47306DE023966E23A9B6289A /* PlanCardView.swift */,
 				6D2B674E812A8A78533CECF5 /* PlanEditorSheet.swift */,
-				C244A267FCCF210FC2C9021C /* PlansHeroCardView.swift */,
 				5471C856338068218EE358F1 /* PlansStore.swift */,
 				A6F551E96F1AB14C39A92F59 /* PlansView.swift */,
 				4E88ABCF2CA54295E03485CD /* TemplateDraftExerciseEditorView.swift */,
@@ -469,7 +464,6 @@
 			isa = PBXGroup;
 			children = (
 				591C579FA426D89E5387D583 /* TodayComponents.swift */,
-				CFD4C2CA07E2253128F6E0D6 /* TodayHeroCardView.swift */,
 				55ACBEFB8EFAE7F63EA99A97 /* TodayPinnedTemplateCardView.swift */,
 				95BA1294C3D4536816FBAE96 /* TodayQuickStartSectionView.swift */,
 				9345111EB872990345F84B6F /* TodayRecentRecordsSectionView.swift */,
@@ -904,7 +898,6 @@
 				9568187E2D944A9D28A33B07 /* PlanModels.swift in Sources */,
 				5E98AB5694FE5890EBB2B89E /* PlanPersistenceController.swift in Sources */,
 				ECDFBA16683815740183FB6E /* PlanRepository.swift in Sources */,
-				9786C143A7A35A0A2D836FA3 /* PlansHeroCardView.swift in Sources */,
 				B5556B66E58617C9630FF270 /* PlansStore.swift in Sources */,
 				A5D6F1069F974D6166FA4E21 /* PlansView.swift in Sources */,
 				564885E1649D8CD0D3560804 /* PresetPack.swift in Sources */,
@@ -941,7 +934,6 @@
 				CE0418563B1C1A17B2F78676 /* TemplateEditorSheet.swift in Sources */,
 				D05F807131780E9BEC4B0D5A /* TemplateReferenceSelection.swift in Sources */,
 				C356296ADEB576F0B9376B94 /* TodayComponents.swift in Sources */,
-				D1E2D2A2FFE41F316C5FD697 /* TodayHeroCardView.swift in Sources */,
 				96F6B4DFF002BFF2CEB5DB71 /* TodayPinnedTemplateCardView.swift in Sources */,
 				F80E1F42B021B631454098C7 /* TodayQuickStartSectionView.swift in Sources */,
 				33E53EECCDE10B41BF13B9F5 /* TodayRecentRecordsSectionView.swift in Sources */,

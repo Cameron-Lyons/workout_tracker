@@ -7,7 +7,6 @@ enum ProgressDashboardMetrics {
     static let calendarWorkoutIndicatorSize: CGFloat = 6
     static let calendarWorkoutIndicatorWidth: CGFloat = 18
     static let calendarCellHeight: CGFloat = 42
-    static let calendarCellCornerRadius: CGFloat = 12
     static let activeWeekSessionThreshold = 1
     static let strongWeekSessionThreshold = 4
 }

@@ -53,10 +53,6 @@ struct SessionSetRowView: View, Equatable {
             && lhs.showSetKindHeading == rhs.showSetKindHeading
     }
 
-    private var tone: AppToneStyle {
-        row.log.isCompleted ? .success : .today
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 12) {
