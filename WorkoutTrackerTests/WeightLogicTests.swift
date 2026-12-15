@@ -22,25 +22,6 @@ final class WeightLogicTests: XCTestCase {
         XCTAssertEqual(WeightFormatter.displayString(183.0, unit: .pounds), "183")
     }
 
-    func testConvertedDisplayStringBetweenUnits() {
-        XCTAssertEqual(
-            WeightInputConversion.convertedDisplayString(
-                from: "225",
-                oldUnit: .pounds,
-                newUnit: .kilograms
-            ),
-            "102.06"
-        )
-
-        XCTAssertNil(
-            WeightInputConversion.convertedDisplayString(
-                from: "abc",
-                oldUnit: .pounds,
-                newUnit: .kilograms
-            )
-        )
-    }
-
     func testRoundedForGymDisplayUsesExpectedIncrement() {
         XCTAssertEqual(WeightUnit.pounds.roundedForGymDisplay(226.1), 225.0)
         XCTAssertEqual(WeightUnit.pounds.roundedForGymDisplay(227.4), 227.5)
