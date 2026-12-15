@@ -44,23 +44,6 @@ class RepositoryBase {
             return false
         }
     }
-
-    func orderedRecordsIfNeeded<Record>(_ records: [Record], by keyPath: KeyPath<Record, Int>) -> [Record] {
-        guard records.count > 1 else {
-            return records
-        }
-
-        var previousOrderIndex = records[0][keyPath: keyPath]
-        for record in records.dropFirst() {
-            let orderIndex = record[keyPath: keyPath]
-            if orderIndex < previousOrderIndex {
-                return records.sorted { $0[keyPath: keyPath] < $1[keyPath: keyPath] }
-            }
-            previousOrderIndex = orderIndex
-        }
-
-        return records
-    }
 }
 
 final class PlanRepository: RepositoryBase {
@@ -223,10 +206,6 @@ final class PlanRepository: RepositoryBase {
     func loadProfiles() -> [ExerciseProfile] {
         let records = (try? modelContext.fetch(FetchDescriptor<StoredExerciseProfile>())) ?? []
         return records.compactMap(profile(from:))
-    }
-
-    func loadProfileCount() -> Int {
-        (try? modelContext.fetchCount(FetchDescriptor<StoredExerciseProfile>())) ?? 0
     }
 
     @discardableResult

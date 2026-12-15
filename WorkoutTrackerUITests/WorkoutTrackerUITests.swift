@@ -413,18 +413,6 @@ private extension XCUIApplication {
             .firstMatch
     }
 
-    func firstButton(withIdentifierPrefix prefix: String, suffix: String) -> XCUIElement {
-        descendants(matching: .any)
-            .matching(
-                NSPredicate(
-                    format: "identifier BEGINSWITH %@ AND identifier ENDSWITH %@",
-                    prefix,
-                    suffix
-                )
-            )
-            .firstMatch
-    }
-
     func revealIfNeeded(_ element: XCUIElement, maxSwipes: Int = 6) {
         var swipeCount = 0
         while (!element.exists || !element.isHittable) && swipeCount < maxSwipes {

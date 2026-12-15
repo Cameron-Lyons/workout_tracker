@@ -40,17 +40,6 @@ func handleSessionStart(
     )
 }
 
-func setTargetRepSummary(for targets: [SetTarget]) -> String {
-    let labels = targets.reduce(into: [String]()) { partialResult, target in
-        let label = target.repRange.displayLabel
-        if partialResult.last != label {
-            partialResult.append(label)
-        }
-    }
-
-    return labels.isEmpty ? "-" : labels.joined(separator: "/")
-}
-
 func weekdaySummary(_ weekdays: [Weekday], emptyLabel: String) -> String {
     guard !weekdays.isEmpty else {
         return emptyLabel

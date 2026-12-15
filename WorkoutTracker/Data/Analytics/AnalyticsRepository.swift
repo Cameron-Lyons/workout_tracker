@@ -18,11 +18,6 @@ struct AnalyticsRepository: Sendable {
         var firstSessionDate: Date?
     }
 
-    struct DerivedStoreSnapshot: Equatable, Sendable {
-        var today: TodaySnapshot
-        var progress: ProgressSnapshot
-    }
-
     struct SessionAnalyticsSnapshot: Codable, Equatable, Sendable {
         var overview: ProgressOverview
         var personalRecords: [PersonalRecord]
@@ -318,29 +313,6 @@ struct AnalyticsRepository: Sendable {
             recentSessions: Array(chronologicalSessions.suffix(AnalyticsDefaults.recentActivityLimit).reversed()),
             firstSessionDate: firstSessionDate,
             workoutDayCounts: workoutDayCounts
-        )
-    }
-
-    func makeDerivedStoreSnapshot(
-        planSummaries: [PlanSummary],
-        references: [TemplateReference],
-        sessions: [CompletedSession],
-        sessionAnalytics: SessionAnalyticsSnapshot,
-        selectedExerciseID: UUID?,
-        now: Date = .now
-    ) -> DerivedStoreSnapshot {
-        return DerivedStoreSnapshot(
-            today: makeTodaySnapshot(
-                planSummaries: planSummaries,
-                references: references,
-                sessions: sessions,
-                sessionAnalytics: sessionAnalytics,
-                now: now
-            ),
-            progress: makeProgressSnapshot(
-                sessionAnalytics: sessionAnalytics,
-                selectedExerciseID: selectedExerciseID
-            )
         )
     }
 

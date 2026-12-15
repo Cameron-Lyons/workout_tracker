@@ -12,30 +12,6 @@ struct TemplateEditorContext: Identifiable {
     }
 }
 
-private struct PlansLibraryLoadingCard: View {
-    var body: some View {
-        VStack(spacing: 14) {
-            ProgressView()
-                .progressViewStyle(.circular)
-                .tint(AppColors.accentPlans)
-                .scaleEffect(1.08)
-
-            Text("Loading programs...")
-                .font(.headline.weight(.bold))
-                .foregroundStyle(AppColors.textPrimary)
-
-            Text("The full program library is hydrating in the background so launch stays fast.")
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(AppColors.textSecondary)
-        }
-        .padding(.vertical, 22)
-        .padding(.horizontal, 24)
-        .appSurface(cornerRadius: AppCardMetrics.featureCornerRadius, shadow: false, tone: .plans)
-        .padding(.horizontal, 24)
-    }
-}
-
 private struct AvailableProgramsSectionView: View {
     let presetPacks: [PresetPack]
     let onSelectPack: (PresetPack) -> Void

@@ -1,19 +1,5 @@
 import SwiftUI
 
-struct SessionUnderlineFieldModifier: ViewModifier {
-    var lineColor: Color = AppColors.strokeStrong.opacity(0.72)
-
-    func body(content: Content) -> some View {
-        content
-            .padding(.bottom, 10)
-            .overlay(alignment: .bottom) {
-                Rectangle()
-                    .fill(lineColor)
-                    .frame(height: 1)
-            }
-    }
-}
-
 struct SessionSectionDivider: View {
     var body: some View {
         Rectangle()

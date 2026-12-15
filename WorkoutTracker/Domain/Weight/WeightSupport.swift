@@ -152,17 +152,4 @@ enum WeightInputConversion {
 
         return unit.storedPounds(fromDisplayValue: displayValue)
     }
-
-    static func convertedDisplayString(
-        from text: String,
-        oldUnit: WeightUnit,
-        newUnit: WeightUnit
-    ) -> String? {
-        guard let oldDisplayValue = WeightInputParser.parseDisplayValue(text, allowsZero: true) else {
-            return nil
-        }
-
-        let storedWeight = oldUnit.storedPounds(fromDisplayValue: oldDisplayValue)
-        return WeightFormatter.displayString(storedWeight, unit: newUnit)
-    }
 }
